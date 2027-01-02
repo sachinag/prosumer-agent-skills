@@ -12,6 +12,8 @@ otelcol-contrib --config /path/to/agent-traces/assets/collector-local.yaml
 
 Use `collector-forward.yaml` to also send to a hosted service. Set `OTEL_DESTINATION` and `OTEL_DESTINATION_AUTH` in the collector's environment, never in the file. Its disk queue survives outages, but a full queue drops new data; the local file is the backstop. That file grows without limit, so archive it periodically.
 
+Both configs are tested in CI with collector 0.167.0. Older builds may call the `otlp_http` exporter `otlphttp`.
+
 ## 2. Point each tool at it
 
 Prompt text is **on** in these examples, because comparing agents without the prompts tells you little. Prompts can contain secrets and go wherever the collector sends them. To opt out, use the switch listed under each tool. Tool details and output stay off.
