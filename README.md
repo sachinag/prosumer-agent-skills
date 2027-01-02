@@ -10,6 +10,7 @@ These skills turn repeatable work into reusable, evidence-driven workflows. Each
 | --- | --- |
 | [Product Runbook](skills/product-runbook/SKILL.md) | Launch and improve a site, app, API or agent product with reusable development, QA, privacy, release, and coordination gates. |
 | [Operating Cadence](skills/operating-cadence/SKILL.md) | Establish an AI-native operating rhythm: daily reliability, daily product and growth, and a read-only weekly CEO briefing. |
+| [Agent Traces](skills/agent-traces/SKILL.md) | Capture AI agent sessions through OpenTelemetry and a private local archive, so you can compare tools on evidence. |
 
 ## Product Runbook
 
@@ -51,6 +52,19 @@ Start read-only. Explicitly authorize narrowly scoped daily fixes only where app
 
 Inspired by Elad Gil's [AI 10X in 2027](https://blog.eladgil.com/p/ai-10x-in-2027), especially his discussion of AI-native teams, process redesign and evaluations. The operating cadence is an original implementation of those ideas, not a method prescribed by Gil or an endorsement.
 
+## Agent Traces
+
+See what your AI subscriptions actually do for you. Covers Claude Code, Codex, Gemini CLI and Antigravity, plus Claude, ChatGPT and Gemini account exports.
+
+- [Archive script](skills/agent-traces/scripts/collect_traces.py): copies local transcripts, Codex cloud task results and downloaded exports into one private folder. Python 3.8+, no dependencies, no uploads.
+- [OpenTelemetry setup](skills/agent-traces/references/otel.md): settings for each tool and two ready collector configs, local-only and forwarding. Prompt logging is on by default, with an opt-out for each tool.
+
+```sh
+python3 skills/agent-traces/scripts/collect_traces.py --dry-run
+```
+
+The script archives; it doesn't send OpenTelemetry. Most cloud transcripts still need a manual step. Never commit captured traces.
+
 ## Use a skill
 
 Clone this repository or obtain the individual skill folder. Copy the entire folder, including its references, into your agent host's supported skills directory or import it using that host's instructions. The `SKILL.md` format is the portable entry point; optional host-specific metadata is not required by other hosts.
@@ -61,6 +75,7 @@ Try:
 
 - "Use Operating Cadence to set up daily reliability and product checks and a weekly CEO briefing for this project. Start read-only."
 - "Run the reliability lane. Report only new material issues or verified fixes."
+- "Use Agent Traces to set up private trace capture for my AI coding tools. Show me each settings change first."
 - "Give me the weekly CEO briefing. Compare the last seven complete local days with the previous seven."
 
 Installing a skill does not create recurring tasks, provide credentials, grant access or authorize production changes. Configure any scheduler and permissions separately. Keep private project profiles, secrets and customer records out of this public repository.

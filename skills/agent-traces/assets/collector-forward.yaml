@@ -1,0 +1,36 @@
+# As collector-local.yaml, and also forwards to OTEL_DESTINATION. Data waits on
+# disk while that destination is offline. Needs the "contrib" build.
+# Set OTEL_DESTINATION (base URL) and OTEL_DESTINATION_AUTH (Authorization value).
+extensions:
+  file_storage:
+    directory: ./otel-queue
+    create_directory: true
+receivers:
+  otlp:
+    protocols:
+      http:
+        endpoint: 127.0.0.1:4318
+exporters:
+  file:
+    path: ./otel-traces.jsonl
+  otlp_http:
+    endpoint: ${env:OTEL_DESTINATION}
+    headers:
+      Authorization: ${env:OTEL_DESTINATION_AUTH}
+    sending_queue:
+      storage: file_storage
+      queue_size: 5000
+    retry_on_failure:
+      max_elapsed_time: 0 # never give up
+service:
+  extensions: [file_storage]
+  pipelines:
+    traces:
+      receivers: [otlp]
+      exporters: [file, otlp_http]
+    logs:
+      receivers: [otlp]
+      exporters: [file, otlp_http]
+    metrics:
+      receivers: [otlp]
+      exporters: [file, otlp_http]

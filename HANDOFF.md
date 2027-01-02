@@ -7,3 +7,7 @@ See linked issues and PRs for changes, validation, current release status and fo
 ## Product Runbook 1.2.0 proposal (#3)
 
 Branch codex/product-runbook-freshness from b7ced5f. Adds a local Git check, PR base verification and artifact evidence to the canonical starter. The generated skill references match. All 15 tests passed locally. Verify CI and review before merge. Refresh any generated template mirror separately after release. Existing projects must review the diff before adopting it. Roll back by reverting the PR and resyncing references.
+
+## Agent Traces proposal (#7)
+
+Branch claude/agent-traces. Adds skills/agent-traces: a local archive script, two collector configs and per-tool OpenTelemetry setup. Prompt logging is on by default by maintainer decision, with an opt-out for each tool. Tests use synthetic data: tests/agent-traces.test.mjs, and tests/collector-smoke.sh, which needs Docker and runs in CI. Not yet verified against real sessions from each tool; the Antigravity settings are unofficial. Roll back by reverting the PR.
