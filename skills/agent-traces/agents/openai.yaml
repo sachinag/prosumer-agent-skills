@@ -1,0 +1,6 @@
+interface:
+  display_name: Agent Traces
+  short_description: Capture AI agent sessions and telemetry privately
+  default_prompt: Use $agent-traces to set up private trace capture for my AI coding tools.
+policy:
+  allow_implicit_invocation: true

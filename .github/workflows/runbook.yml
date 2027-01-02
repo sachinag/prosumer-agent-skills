@@ -17,3 +17,4 @@ jobs:
           node-version: '24'
       - run: node scripts/sync-runbook.mjs
       - run: node --test templates/new-project/tests/*.test.mjs tests/*.test.mjs
+      - run: bash tests/collector-smoke.sh
