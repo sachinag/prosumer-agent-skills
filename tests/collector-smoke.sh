@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Runs both Agent Traces collector configs for real (Linux, Docker). Synthetic data only.
 set -euo pipefail
-IMAGE=${IMAGE:-otel/opentelemetry-collector-contrib:0.150.0}
+IMAGE=${IMAGE:-otel/opentelemetry-collector-contrib:0.167.0}
 ASSETS=$(cd "$(dirname "$0")/../skills/agent-traces/assets" && pwd)
 WORK=$(mktemp -d); SINK=
 cleanup(){ status=$?; [ $status = 0 ] || docker logs smoke 2>&1 | tail -40 || true
